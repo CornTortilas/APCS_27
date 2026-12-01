@@ -9,10 +9,10 @@ import pkg.*;
 
 class starter {
 	public static void main(String args[]) {
-        Scanner sc = new Scanner(System.in);
+        Scanner Input = new Scanner(System.in);
         System.out.println("Please enter a difficulty level: 1, 2, or 3");
-        int diff = sc.nextInt();
-        sc.nextLine();
+        int diff = Input.nextInt();
+        Input.nextLine();
 
         /* 
             Basics of the game:
@@ -23,7 +23,7 @@ class starter {
             - The series changes every round.
         */
 
-        //  Given the Colors class, use the following method calls to help this program.
+        /*  Given the Colors class, use the following method calls to help this program.
         Colors.print("Test 1");         // This prints out the value given without a new line   
         Colors.println("Test 2");       // This prints out the value given then a new line
         Colors.print("Test 3", "BRIGHT_Red");       // 2 String parameters: Value, Color of text
@@ -32,14 +32,43 @@ class starter {
         Colors.println("Test 6", "BRIGHT_Red", "BG_Blue");       // 3 String parameters: Value, Color of text, Color of background WITH a new line after
         // Notice: for the colors, you must concatenate "BRIGHT_" or "BG_" to the input parameter to get the bright or background versions of the colors.
 
-        // Feel free to comment out the test code above when you start your assignment
+        Feel free to comment out the test code above when you start your assignment*/
 
         if(diff == 1){
-            /*
-                Difficulty level 1:
-                    The user will receive a series of colors as words (ex. "Red", "Blue", "Green", etc.)
-                    The user must type in the colors in the correct order
+            System.out.println("You will receive a series words (ex. Red, Blue, Green, etc.)");
+            System.out.println("You must type in the words in the correct order. Press Enter after each word, and omit spaces");
+            System.out.println("You'll have 5 seconds to memorize the word");
+            boolean playing = true;
+            int words = 1;
+            String [] arr;
+            while(playing){
+                arr = new String [words];
+                for( int i = 0; i < arr.length; i++){
+                    arr[i] = getColorWord();
+                }
+                printArray(arr);
+                System.out.print("Countdown starts now! ");
+                delay(5);
+                System.out.println("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
+                    for(int i = 0; i < arr.length; i++){
+                        if(!(Input.nextLine().equalsIgnoreCase(arr[i]))){
+                            playing = false;
+                        }
+                        
+                    }
+                    if(!playing){
+                        System.out.println("You were wrong");
+                        System.out.println("It was:");
+                        printArray(arr);
+                        System.out.println("Score: " + words);
+                        break;
+                    }
 
+                    System.out.println("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
+                    words++;
+                }
+                
+                /*
                 1. The game should repeat until the player loses
                 2. Each round, a new set of words is generated. The game starts at 1 word and adds one more word each round.
                     - All words should be randomly chosen and stored to be checked later
@@ -60,6 +89,62 @@ class starter {
 
         }
         else if(diff == 2){
+            System.out.println("You will receive a series words (ex. Red, Blue, Green, etc.)");
+            System.out.println("You must type in the words in the correct order. Press Enter after each word, and omit spaces");
+            System.out.println("You'll have 5 seconds to memorize the word or text color");
+            boolean playing = true;
+            int words = 1;
+            String [] wordArr;
+            String [] colorArr;
+
+            while(playing){
+                wordArr = new String [words];
+                colorArr = new String [words];
+                for( int i = 0; i < wordArr.length; i++){
+                    wordArr[i] = getColorWord();
+                    colorArr[i] = getColorWord();
+                }
+                for(int i = 0; i < wordArr.length; i++){
+                    Colors.println(wordArr[i],Colors.getColor(colorArr[i]));
+                }
+                int check = (int)(Math.random()*2);
+                if(check==0){
+                    System.out.println("memorize the word");
+                }
+                else if(check==1){
+                    System.out.println("memorize the text color");
+                }
+
+                System.out.print("Countdown starts now! ");
+                delay(5);
+                System.out.println("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
+                
+                    for(int i = 0; i < wordArr.length; i++){
+                        String guess = Input.nextLine();
+                        if(check == 0){
+                            if(!(guess.equalsIgnoreCase(wordArr[i]))){
+                                playing = false;
+                            }
+                        }
+                        else if(check == 1){
+                            if(!(guess.equalsIgnoreCase(colorArr[i]))){
+                                playing = false;
+                            }
+                        }
+                        
+                    }
+                    if(!playing){
+                        System.out.println("You were wrong");
+                        System.out.println("It was:");
+                        for(int i = 0; i < wordArr.length; i++){
+                            Colors.println(wordArr[i],Colors.getColor(colorArr[i]));
+                        }
+                        System.out.println("Score: " + words);
+                        break;
+                    }
+
+                    System.out.println("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
+                    words++;
             /*
                 Difficulty level 2:
                     This should act the same as difficulty level 1 with the following changes:
@@ -68,7 +153,7 @@ class starter {
                     The user must type in the colors in the correct order by either text or text color
                     Both the text words and the text colors should be stored to be checked later
             */
-
+                }
 
         }
         else if(diff == 3){
@@ -91,7 +176,7 @@ class starter {
     // This method should take in a String array as a parameter and print out each element in the array.
     public static void printArray(String[] arr){
         for(int i = 0; i < arr.length; i++){
-            System.out.print(arr[i] + " ");
+            System.out.println(arr[i] + " ");
         }
         System.out.println();
 	}
