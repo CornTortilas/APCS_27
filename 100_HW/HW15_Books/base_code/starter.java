@@ -7,11 +7,17 @@ import java.util.*;
 import java.io.*;
 
 class starter {
+
+	public static void CheckFile(String[] arr){
+		
+	}
+
 	public static void main(String args[]) throws FileNotFoundException {
-		Scanner sc = new Scanner(System.in);
+		Scanner Input = new Scanner(System.in);
 		System.out.println("Please enter the file name of one of the text files in the \'books\' folder: (Ex: test.txt)");
-		String textFile = sc.nextLine();		// This is one of the files in the 'books' folder. It MUST exist.
+		String textFile = Input.nextLine();		// This is one of the files in the 'books' folder. It MUST exist.
 		String[] arr = fillArray(textFile);		// Uses the fillArray method that has been built below. This fills the array 'arr' with each word individually in the text file.
+		boolean esc = false;
 		System.out.println();
 
 
@@ -19,7 +25,7 @@ class starter {
 			The only time you should use Scanner with (System.in) is within the 'main' method.
 			At no point should any other method use Scanner(System.in)
 		*/
-		while(true){
+		while(!esc){
 			System.out.println("What action would you like to take?");
 			System.out.println("1. Check text file (file)");
 			System.out.println("2. Print the text given (print)");
@@ -28,10 +34,43 @@ class starter {
 			System.out.println("5. Change the text file (change)");
 			System.out.println("6. Check the number of words in a text (check)");
 			System.out.println("7. Most common word (common)");
-			String choice = sc.nextLine();
+			String choice = Input.nextLine();
 			System.out.println();
 
 			// Your code goes here.
+			if(choice.equals("file")){
+
+			}
+			else if(choice.equals("print")){
+				printsArray(arr);
+			}
+			else if(choice.equals("printBack")){
+				printsArrayBack(arr);
+			}
+			else if(choice.equals("printNum")){
+				System.out.println("How many words should be printed?");
+				int input = Input.nextInt();
+				Input.nextLine();
+				printsNumber(arr, input);
+			}
+			else if(choice.equals("change")){
+				
+			}
+			else if(choice.equals("check")){
+				System.out.println("What word should be checked for?");
+				String input = Input.nextLine();
+				System.out.println(checksArray(arr, input));
+			}
+			else if(choice.equals("common")){
+				System.out.println(mostCommon(arr));
+			}
+			else if(choice.equals("esc")){
+				esc = !esc;
+			}
+			else{
+				System.out.println("No Command for: " + choice + ". Try Again");
+				System.out.println("Use esc to close the program");
+			}
 
 			System.out.println("----------");
 		}
@@ -42,7 +81,9 @@ class starter {
 		The printsArray method prints the entire array given.
 	*/
 	public static void printsArray(String[] arr){
-
+		for(int i = 0; i < arr.length; i++){
+			System.out.print( arr[i] + ((i != arr.length-1)? " ":"\n" ) );
+		}
 	}
 
 
@@ -50,7 +91,9 @@ class starter {
 		The printsArrayBack method prints the entire array given in opposite order.
 	*/
 	public static void printsArrayBack(String[] arr){
-
+		for(int i = arr.length-1; i >= 0; i--){
+			System.out.print( arr[i] + ((i != 0)? " ":"\n" ) );
+		}
 	}
 
 
@@ -60,7 +103,15 @@ class starter {
 			This should immediately end the method.
 	*/
 	public static void printsNumber(String[] arr, int num){
-
+		if(num >= arr.length){
+			System.out.println("Number Too Large");
+			return;
+		}
+		else{
+			for(int i = 0; i < num; i++){
+				System.out.print(arr[i] + ( (i != num-1)? " ":"\n" ) );
+			}
+		}
 	}
 
 
@@ -70,8 +121,13 @@ class starter {
 		The count is returned to the call.
 	*/
 	public static int checksArray(String[] arr, String check){
-
-		return 0;	// Dummy value, delete when needed.
+		int count = 0;
+		for(int i = 0; i < arr.length; i++){
+			if((arr[i]).equals(check)){
+				count++;
+			}
+		}
+		return count;
 	}
 
 
@@ -82,8 +138,21 @@ class starter {
 		Do this one last!
 	*/
 	public static String mostCommon(String[] arr){
-
-		return "";	// Dummy value, delete when needed.
+		int[] wordNum = new int[arr.length];
+		for(int i = 0; i < arr.length; i++){
+			for(int j = i; j < arr.length; j++){
+				if(arr[j].equals(arr[i])){
+					wordNum[i] += 1;
+				}
+			}
+		}
+		int max = 0;
+		for(int i = 0; i < arr.length; i++){
+			if(wordNum[i] > max){
+				max = i;
+			}
+		}
+		return arr[max];
 	}
 
 
@@ -94,7 +163,7 @@ class starter {
 		The fillArray method returns an array filled of all of the words in a given text file (String).
 		Each word is slotted into its own index in the array.
 		The array length is the number of words in the text file.
-		A precondition is that "String args" must be a valid .txt file stored in the "books" folder.
+		A precondition is that arg must be a valid .txt file stored in the "books" folder.
 	*/
 	public static String[] fillArray(String arg) throws FileNotFoundException {
 		File text = new File("./books/" + arg);
