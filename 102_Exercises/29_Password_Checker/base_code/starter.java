@@ -25,11 +25,31 @@ class starter {
             String line = sc.nextLine();
             passwords[i] = line;
 			i++;
-        }  
+        } 
 
 		/* ----------------------------------------------------------------------------------------- */
 		// Start here, use the array passwords
-
+        int[] levels = new int[4];
+        for(int j = 0; j < passwords.length; j++){
+            levels[ level(passwords[j]) ] += 1;
+        }
+        System.out.println("There are " + levels[1] + " passwords at level 1 with 8 or more characters");
+        System.out.println("There are " + levels[2] + " passwords at level 2 with a special symbol");
+        System.out.println("There are " + levels[3] + " passwords at level 3 with both strength 1 and 2");
+        System.out.println("There are " + levels[0] + " passwords at level 0 with no strength");
 		
 	}
+
+    public static int level(String str){
+        int level = 0;
+        if(str.length() >= 8){
+            level += 1;
+        }
+        if(str.contains("!") || str.contains("@") || str.contains("#") || str.contains("$") || str.contains("%") || str.contains("^") || str.contains("&") || str.contains("*")){
+            level += 2;
+        }
+        
+        return level;
+    }
+    
 }
